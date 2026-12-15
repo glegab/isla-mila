@@ -1,0 +1,19 @@
+{
+  "_ayuda": "Orden de los mundos. Para adaptarlo al colegio, cambia el orden de las letras en 'ensena' y corre las pruebas: avisarán si alguna palabra quedó usando una letra aún no enseñada.",
+  "mundos": [
+    { "id": 1, "nombre": "El oído de Mila", "tipo": "oido", "ensena": [], "colores": ["cielo", "lago", "coiron"] },
+    { "id": 2, "nombre": "Las vocales", "ensena": ["a", "e", "i", "o", "u"], "colores": ["cielo", "coiron", "notro"] },
+    { "id": 3, "nombre": "La loma de la luna", "ensena": ["l", "m"], "colores": ["musgo", "coiron", "lago"] },
+    { "id": 4, "nombre": "La playa del sol", "ensena": ["s", "p"], "colores": ["coiron", "cielo", "lago"] },
+    { "id": 5, "nombre": "El bosque del pudú", "ensena": ["d", "n"], "colores": ["musgo", "notro", "cielo"] },
+    { "id": 6, "nombre": "El faro", "ensena": ["t", "f"], "colores": ["lago", "notro", "coiron"] },
+    { "id": 7, "nombre": "La caleta", "ensena": ["c-dura", "qu"], "colores": ["lago", "cielo", "notro"] },
+    { "id": 8, "nombre": "El río que ruge", "ensena": ["r-suave", "r-fuerte", "rr"], "colores": ["lago", "musgo", "notro"] },
+    { "id": 9, "nombre": "La laguna", "ensena": ["c-suave", "g-dura"], "colores": ["cielo", "lago", "musgo"] },
+    { "id": 10, "nombre": "El volcán", "ensena": ["b", "v"], "colores": ["notro", "coiron", "cielo"] },
+    { "id": 11, "nombre": "El jardín", "ensena": ["j", "g-suave", "gue-gui"], "colores": ["musgo", "coiron", "notro"] },
+    { "id": 12, "nombre": "La pampa", "ensena": ["h", "ch", "ll", "y-consonante", "y-vocal"], "colores": ["coiron", "cielo", "musgo"] },
+    { "id": 13, "nombre": "El glaciar", "ensena": ["ñ", "z"], "colores": ["cielo", "lago", "notro"] },
+    { "id": 14, "nombre": "La fiesta de la isla", "ensena": ["grupo-pl", "grupo-bl", "grupo-fl", "grupo-cl", "grupo-gl", "grupo-pr", "grupo-br", "grupo-fr", "grupo-cr", "grupo-gr", "grupo-tr", "grupo-dr", "k", "w", "x"], "colores": ["notro", "coiron", "lago"] }
+  ]
+}

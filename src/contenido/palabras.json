@@ -1,0 +1,51 @@
+{
+  "_ayuda": "Palabras y frases que la niña lee en cada mundo. La prueba automática revisa que solo usen letras ya enseñadas según progresion.json.",
+  "3": {
+    "palabras": ["ala", "ola", "loma", "lima", "lila", "mula", "muela", "miel", "mamá", "mimo", "mil", "malo", "mala", "lame", "lee", "ama", "amo", "mío", "mía", "Mila"],
+    "frases": ["Mi mamá ama a Mila.", "Mila lame la miel.", "La mula lame la lima."]
+  },
+  "4": {
+    "palabras": ["oso", "sopa", "mesa", "pala", "mapa", "puma", "paloma", "sol", "sal", "isla", "papá", "pelo", "pie", "piso", "sapo", "lupa", "pila", "pulpo", "masa", "palo", "espuma"],
+    "frases": ["El oso puso la mesa.", "El sapo usa la lupa.", "Mila sale al sol."]
+  },
+  "5": {
+    "palabras": ["dedo", "dado", "nido", "luna", "mano", "pino", "pudú", "pan", "duende", "mono", "nudo", "lana", "moneda", "limón", "melón", "sandía", "panda", "dona", "uno", "dos"],
+    "frases": ["El pudú no se asoma.", "La luna ilumina el pino.", "Mila espía el nido."]
+  },
+  "6": {
+    "palabras": ["pato", "moto", "tina", "foto", "sofá", "tomate", "delfín", "elefante", "pelota", "maleta", "fideo", "patines", "teléfono", "pantalón", "lentes", "pastel", "manta", "tapa", "té", "fantasma"],
+    "frases": ["El pato toma té.", "El elefante se sienta en el sofá.", "Mila tapa la sopa."]
+  },
+  "7": {
+    "palabras": ["casa", "cama", "copa", "foca", "coco", "queso", "cuna", "mosquito", "cola", "codo", "camión", "cometa", "paquete", "máquina", "cactus", "mosca", "camisa", "cuento", "taco", "esquí"],
+    "frases": ["La foca come queso.", "El mosquito se posa en la cama.", "Mila come un poquito de coco."]
+  },
+  "8": {
+    "palabras": ["pera", "loro", "toro", "rana", "ratón", "perro", "torre", "cóndor", "ropa", "rosa", "rueda", "arena", "mariposa", "corona", "pirata", "remo", "puerta", "mar", "río", "tarro"],
+    "frases": ["El perro corre a la casa.", "La rana salta al río.", "El cóndor mira el mar."]
+  },
+  "9": {
+    "palabras": ["cena", "cocina", "cielo", "gato", "gota", "laguna", "guanaco", "cine", "cisne", "cinco", "gorro", "gusano", "goma", "mago", "lago", "amigo", "tortuga", "canguro", "ciruela", "regalo", "agua"],
+    "frases": ["El gato come en la cocina.", "La tortuga nada en la laguna.", "Mila cena con su amigo."]
+  },
+  "10": {
+    "palabras": ["bota", "bote", "boca", "nube", "vaca", "uva", "lobo", "volcán", "bebé", "vela", "burro", "árbol", "abuela", "barco", "nieve", "vaso", "ventana", "avión", "botón", "balde"],
+    "frases": ["La vaca va en bote.", "El lobo ve la nube.", "La abuela toma un vaso de agua."]
+  },
+  "11": {
+    "palabras": ["jugo", "abeja", "conejo", "gemelo", "girasol", "guitarra", "ojo", "oreja", "jirafa", "caja", "tijeras", "reloj", "juguete", "manguera", "gigante", "gelatina", "águila", "espejo", "naranja", "jabón"],
+    "frases": ["La abeja toca la guitarra.", "El conejo come una naranja.", "La jirafa gigante se mira en el espejo."]
+  },
+  "12": {
+    "palabras": ["helado", "huevo", "huemul", "chala", "leche", "llama", "ballena", "yoyo", "hormiga", "hoja", "búho", "chancho", "cuchara", "mochila", "pollo", "silla", "llave", "gallina", "caballo", "lluvia", "yema", "chocolate"],
+    "frases": ["La llama come helado.", "El huemul y el chancho juegan.", "La ballena ve la lluvia."]
+  },
+  "13": {
+    "palabras": ["niña", "araña", "piña", "ñandú", "zapato", "zorro", "taza", "uña", "muñeca", "leña", "moño", "lápiz", "nariz", "manzana", "cabeza", "zanahoria", "pez", "maíz", "tiza", "zapallo"],
+    "frases": ["El ñandú y el zorro son amigos.", "La araña come una manzana.", "La niña dibuja un pez con tiza."]
+  },
+  "14": {
+    "palabras": ["pluma", "flor", "tren", "libro", "cabra", "estrella", "kiwi", "taxi", "plátano", "globo", "bicicleta", "frutilla", "tigre", "dragón", "cocodrilo", "piedra", "grillo", "clavo", "sombrero", "koala", "trompo"],
+    "frases": ["El tren trae flores y libros.", "La cabra come una frutilla.", "El koala sube al taxi con su globo."]
+  }
+}
