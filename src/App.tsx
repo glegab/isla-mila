@@ -5,6 +5,7 @@ import { Dormir } from './pantallas/Dormir';
 import { Adultos } from './pantallas/Adultos';
 import { Muestra } from './pantallas/Muestra';
 import { EstudioVoz } from './pantallas/EstudioVoz';
+import { Diagnostico } from './pantallas/Diagnostico';
 import { detener } from './voz/audio';
 
 // Navegación con '#' en la dirección: funciona en GitHub Pages y sin conexión.
@@ -25,6 +26,7 @@ export function App() {
     case 'durmiendo': return <Dormir ir={ir} recien={false} />;
     case 'adultos': return <Adultos ir={ir} />;
     case 'muestra': return <Muestra ir={ir} />;
+    case 'diagnostico': return <Diagnostico ir={ir} />;
     case 'estudio': return <EstudioVoz ir={ir} />;
     default: return <Inicio ir={ir} />;
   }

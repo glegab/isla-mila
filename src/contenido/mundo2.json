@@ -1,0 +1,54 @@
+{
+  "_ayuda": "Mundo 2: las vocales. Se presenta cada una por su sonido, se traza, se pesca y se busca al principio de palabras.",
+  "unidades": ["a", "e", "i", "o", "u"],
+  "lecciones": [
+    {
+      "id": "2-1", "nueva": "a, o", "pinta": ["lago"],
+      "actividades": [
+        { "tipo": "presenta", "letra": "a", "ejemplo": "ala" },
+        { "tipo": "camino", "letra": "a" },
+        { "tipo": "quien", "modo": "inicio", "modelo": "abeja", "sonido": "a", "opciones": ["ala", "oso", "sol"], "correcta": "ala" },
+        { "tipo": "presenta", "letra": "o", "ejemplo": "oso" },
+        { "tipo": "camino", "letra": "o" },
+        { "tipo": "pesca", "sonido": "a", "opciones": ["a", "o"] },
+        { "tipo": "pesca", "sonido": "o", "opciones": ["o", "a"] },
+        { "tipo": "quien", "modo": "inicio", "modelo": "oreja", "sonido": "o", "opciones": ["uva", "oso", "ala"], "correcta": "oso" },
+        { "tipo": "pesca", "sonido": "a", "opciones": ["o", "a"] }
+      ]
+    },
+    {
+      "id": "2-2", "nueva": "e, i",
+      "actividades": [
+        { "tipo": "pesca", "sonido": "o", "opciones": ["o", "a"] },
+        { "tipo": "presenta", "letra": "e", "ejemplo": "elefante" },
+        { "tipo": "camino", "letra": "e" },
+        { "tipo": "pesca", "sonido": "e", "opciones": ["e", "a"] },
+        { "tipo": "presenta", "letra": "i", "ejemplo": "isla" },
+        { "tipo": "camino", "letra": "i" },
+        { "tipo": "pesca", "sonido": "i", "opciones": ["i", "e", "o"] },
+        { "tipo": "quien", "modo": "inicio", "modelo": "estrella", "sonido": "e", "opciones": ["elefante", "isla", "uva"], "correcta": "elefante" },
+        { "tipo": "quien", "modo": "inicio", "modelo": "iguana", "sonido": "i", "opciones": ["ola", "isla", "elefante"], "correcta": "isla" },
+        { "tipo": "pesca", "sonido": "e", "opciones": ["a", "e", "i"] }
+      ]
+    },
+    {
+      "id": "2-3", "nueva": "u y repaso", "pinta": ["coiron"],
+      "actividades": [
+        { "tipo": "pesca", "sonido": "i", "opciones": ["i", "a"] },
+        { "tipo": "presenta", "letra": "u", "ejemplo": "uva" },
+        { "tipo": "camino", "letra": "u" },
+        { "tipo": "pesca", "sonido": "u", "opciones": ["u", "o"] },
+        { "tipo": "quien", "modo": "inicio", "modelo": "uña", "sonido": "u", "opciones": ["uva", "oso", "isla"], "correcta": "uva" },
+        { "tipo": "pesca", "sonido": "o", "opciones": ["o", "u", "e"] },
+        { "tipo": "camino", "letra": "O" },
+        { "tipo": "pesca", "sonido": "a", "opciones": ["a", "e", "i", "u"] },
+        { "tipo": "pesca", "sonido": "e", "opciones": ["e", "i", "u"] }
+      ]
+    }
+  ],
+  "misiones": [
+    "Busquen la letra a en un cuento o una caja. ¿Cuántas encuentran?",
+    "Dibujen las vocales en una hoja bien grandes y repásenlas con lápices de colores.",
+    "Jueguen a cantar una canción solo con la a (o con la e, la i...)."
+  ]
+}

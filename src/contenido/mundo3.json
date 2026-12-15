@@ -2,83 +2,396 @@
   "_ayuda": "Lecciones del mundo 3 (l, m). Supone conocidas las vocales. Cada lección: repaso, algo nuevo, práctica y lectura.",
   "lecciones": [
     {
-      "id": "3-1", "nueva": "m",
+      "id": "3-1",
+      "nueva": "m",
       "actividades": [
-        { "tipo": "pesca", "sonido": "a", "opciones": ["a", "o"] },
-        { "tipo": "pesca", "sonido": "u", "opciones": ["u", "e", "i"] },
-        { "tipo": "presenta", "letra": "m", "ejemplo": "mamá" },
-        { "tipo": "camino", "letra": "m" },
-        { "tipo": "pesca", "sonido": "m", "opciones": ["m", "a"] },
-        { "tipo": "puente", "partes": ["m", "a"], "modo": "muestra" },
-        { "tipo": "puente", "partes": ["m", "o"], "modo": "juntas" },
-        { "tipo": "pesca", "sonido": "m", "opciones": ["e", "m", "o"] },
-        { "tipo": "puente", "partes": ["m", "i"], "modo": "sola" },
-        { "tipo": "lee", "texto": "mamá", "opciones": ["mamá", "mula", "miel"] }
+        {
+          "tipo": "pesca",
+          "sonido": "a",
+          "opciones": [
+            "a",
+            "o"
+          ]
+        },
+        {
+          "tipo": "pesca",
+          "sonido": "u",
+          "opciones": [
+            "u",
+            "e",
+            "i"
+          ]
+        },
+        {
+          "tipo": "presenta",
+          "letra": "m",
+          "ejemplo": "mamá"
+        },
+        {
+          "tipo": "camino",
+          "letra": "m"
+        },
+        {
+          "tipo": "pesca",
+          "sonido": "m",
+          "opciones": [
+            "m",
+            "a"
+          ]
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "m",
+            "a"
+          ],
+          "modo": "muestra"
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "m",
+            "o"
+          ],
+          "modo": "juntas"
+        },
+        {
+          "tipo": "pesca",
+          "sonido": "m",
+          "opciones": [
+            "e",
+            "m",
+            "o"
+          ]
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "m",
+            "i"
+          ],
+          "modo": "sola"
+        },
+        {
+          "tipo": "lee",
+          "texto": "mamá",
+          "opciones": [
+            "mamá",
+            "mula",
+            "miel"
+          ]
+        }
+      ],
+      "pinta": [
+        "loma"
       ]
     },
     {
-      "id": "3-2", "nueva": "l",
+      "id": "3-2",
+      "nueva": "l",
       "actividades": [
-        { "tipo": "pesca", "sonido": "m", "opciones": ["a", "m"] },
-        { "tipo": "presenta", "letra": "l", "ejemplo": "lima" },
-        { "tipo": "camino", "letra": "l" },
-        { "tipo": "pesca", "sonido": "l", "opciones": ["l", "m"] },
-        { "tipo": "puente", "partes": ["l", "a"], "modo": "muestra" },
-        { "tipo": "puente", "partes": ["l", "o"], "modo": "juntas" },
-        { "tipo": "puente", "partes": ["l", "u"], "modo": "sola" },
-        { "tipo": "pesca", "sonido": "l", "opciones": ["m", "o", "l"] },
-        { "tipo": "lee", "texto": "ola", "opciones": ["ola", "ala", "loma"] },
-        { "tipo": "lee", "texto": "ala", "opciones": ["ala", "ola", "lila"] }
+        {
+          "tipo": "pesca",
+          "sonido": "m",
+          "opciones": [
+            "a",
+            "m"
+          ]
+        },
+        {
+          "tipo": "presenta",
+          "letra": "l",
+          "ejemplo": "lima"
+        },
+        {
+          "tipo": "camino",
+          "letra": "l"
+        },
+        {
+          "tipo": "pesca",
+          "sonido": "l",
+          "opciones": [
+            "l",
+            "m"
+          ]
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "l",
+            "a"
+          ],
+          "modo": "muestra"
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "l",
+            "o"
+          ],
+          "modo": "juntas"
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "l",
+            "u"
+          ],
+          "modo": "sola"
+        },
+        {
+          "tipo": "pesca",
+          "sonido": "l",
+          "opciones": [
+            "m",
+            "o",
+            "l"
+          ]
+        },
+        {
+          "tipo": "lee",
+          "texto": "ola",
+          "opciones": [
+            "ola",
+            "ala",
+            "loma"
+          ]
+        },
+        {
+          "tipo": "lee",
+          "texto": "ala",
+          "opciones": [
+            "ala",
+            "ola",
+            "lila"
+          ]
+        }
+      ],
+      "pinta": [
+        "lenga"
       ]
     },
     {
-      "id": "3-3", "nueva": "sílabas",
+      "id": "3-3",
+      "nueva": "sílabas",
       "actividades": [
-        { "tipo": "pesca", "sonido": "l", "opciones": ["m", "l", "a"] },
-        { "tipo": "puente", "partes": ["lo", "ma"], "palabra": "loma", "modo": "muestra" },
-        { "tipo": "puente", "partes": ["li", "ma"], "palabra": "lima", "modo": "juntas" },
-        { "tipo": "puente", "partes": ["mu", "la"], "palabra": "mula", "modo": "sola" },
-        { "tipo": "lee", "texto": "loma", "opciones": ["loma", "lima", "ola"] },
-        { "tipo": "lee", "texto": "lima", "opciones": ["lila", "lima", "mula"] },
-        { "tipo": "camino", "letra": "M" },
-        { "tipo": "lee", "texto": "mula", "opciones": ["muela", "mamá", "mula"] },
-        { "tipo": "lee", "texto": "miel", "opciones": ["miel", "mula", "ala"] }
+        {
+          "tipo": "pesca",
+          "sonido": "l",
+          "opciones": [
+            "m",
+            "l",
+            "a"
+          ]
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "lo",
+            "ma"
+          ],
+          "palabra": "loma",
+          "modo": "muestra"
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "li",
+            "ma"
+          ],
+          "palabra": "lima",
+          "modo": "juntas"
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "mu",
+            "la"
+          ],
+          "palabra": "mula",
+          "modo": "sola"
+        },
+        {
+          "tipo": "lee",
+          "texto": "loma",
+          "opciones": [
+            "loma",
+            "lima",
+            "ola"
+          ]
+        },
+        {
+          "tipo": "lee",
+          "texto": "lima",
+          "opciones": [
+            "lila",
+            "lima",
+            "mula"
+          ]
+        },
+        {
+          "tipo": "camino",
+          "letra": "M"
+        },
+        {
+          "tipo": "lee",
+          "texto": "mula",
+          "opciones": [
+            "muela",
+            "mamá",
+            "mula"
+          ]
+        },
+        {
+          "tipo": "lee",
+          "texto": "miel",
+          "opciones": [
+            "miel",
+            "mula",
+            "ala"
+          ]
+        }
+      ],
+      "pinta": [
+        "nido"
       ]
     },
     {
-      "id": "3-4", "nueva": "frases",
+      "id": "3-4",
+      "nueva": "frases",
       "actividades": [
-        { "tipo": "pesca", "sonido": "m", "opciones": ["l", "u", "m", "e"] },
-        { "tipo": "puente", "partes": ["mue", "la"], "palabra": "muela", "modo": "sola" },
-        { "tipo": "lee", "texto": "muela", "opciones": ["mula", "muela", "lima"] },
-        { "tipo": "lee", "texto": "lila", "opciones": ["lila", "lima", "ola"] },
-        { "tipo": "camino", "letra": "L" },
-        { "tipo": "lee", "texto": "Mila lame la miel.", "opciones": ["Mila lame la miel.", "La mula lame la lima."] },
-        { "tipo": "lee", "texto": "La mula lame la lima.", "opciones": ["Mila mima a mamá.", "La mula lame la lima."] },
-        { "tipo": "lee", "texto": "Mi mamá ama a Mila.", "opciones": ["Mi mamá ama a Mila.", "Mila lame la miel."] }
+        {
+          "tipo": "pesca",
+          "sonido": "m",
+          "opciones": [
+            "l",
+            "u",
+            "m",
+            "e"
+          ]
+        },
+        {
+          "tipo": "puente",
+          "partes": [
+            "mue",
+            "la"
+          ],
+          "palabra": "muela",
+          "modo": "sola"
+        },
+        {
+          "tipo": "lee",
+          "texto": "muela",
+          "opciones": [
+            "mula",
+            "muela",
+            "lima"
+          ]
+        },
+        {
+          "tipo": "lee",
+          "texto": "lila",
+          "opciones": [
+            "lila",
+            "lima",
+            "ola"
+          ]
+        },
+        {
+          "tipo": "camino",
+          "letra": "L"
+        },
+        {
+          "tipo": "lee",
+          "texto": "Mila lame la miel.",
+          "opciones": [
+            "Mila lame la miel.",
+            "La mula lame la lima."
+          ]
+        },
+        {
+          "tipo": "lee",
+          "texto": "La mula lame la lima.",
+          "opciones": [
+            "Mila mima a mamá.",
+            "La mula lame la lima."
+          ]
+        },
+        {
+          "tipo": "lee",
+          "texto": "Mi mamá ama a Mila.",
+          "opciones": [
+            "Mi mamá ama a Mila.",
+            "Mila lame la miel."
+          ]
+        }
+      ],
+      "pinta": [
+        "notro"
       ]
     },
     {
-      "id": "3-5", "nueva": "cuento",
+      "id": "3-5",
+      "nueva": "cuento",
       "actividades": [
-        { "tipo": "pesca", "sonido": "l", "opciones": ["l", "m", "i"] },
-        { "tipo": "libro", "libro": "mila-ama-la-miel" },
-        { "tipo": "fiesta" }
-      ]
+        {
+          "tipo": "pesca",
+          "sonido": "l",
+          "opciones": [
+            "l",
+            "m",
+            "i"
+          ]
+        },
+        {
+          "tipo": "libro",
+          "libro": "mila-ama-la-miel"
+        },
+        {
+          "tipo": "fiesta"
+        }
+      ],
+      "pinta": []
     }
   ],
   "libros": {
     "mila-ama-la-miel": {
       "titulo": "Mila ama la miel",
       "paginas": [
-        { "texto": "Mila mima a mamá.", "dibujo": "Mila mima a mamá." },
-        { "texto": "Mamá ama a Mila.", "dibujo": "Mi mamá ama a Mila." },
-        { "texto": "Mila lame la miel.", "dibujo": "Mila lame la miel." },
-        { "texto": "La mula ama la miel.", "dibujo": "La mula ama la miel." },
-        { "texto": "Mila lame. La mula lame.", "dibujo": "Mila lame. La mula lame." },
-        { "texto": "¡Mmm, miel!", "dibujo": "¡Mmm, miel!" }
+        {
+          "texto": "Mila mima a mamá.",
+          "dibujo": "Mila mima a mamá."
+        },
+        {
+          "texto": "Mamá ama a Mila.",
+          "dibujo": "Mi mamá ama a Mila."
+        },
+        {
+          "texto": "Mila lame la miel.",
+          "dibujo": "Mila lame la miel."
+        },
+        {
+          "texto": "La mula ama la miel.",
+          "dibujo": "La mula ama la miel."
+        },
+        {
+          "texto": "Mila lame. La mula lame.",
+          "dibujo": "Mila lame. La mula lame."
+        },
+        {
+          "texto": "¡Mmm, miel!",
+          "dibujo": "¡Mmm, miel!"
+        }
       ],
-      "pregunta": { "instruccion": "libro_pregunta", "opciones": ["miel", "lima", "ola"], "correcta": "miel" }
+      "pregunta": {
+        "instruccion": "libro_pregunta",
+        "opciones": [
+          "miel",
+          "lima",
+          "ola"
+        ],
+        "correcta": "miel"
+      }
     }
   },
   "misiones": [
@@ -87,5 +400,9 @@
     "Jueguen a decir palabras que empiecen con lll: luna, leche, lápiz. ¿Quién encuentra más?",
     "Busquen la letra m en una caja de leche, un cuento o un cartel de la calle.",
     "Lean juntos el nombre de Mila y escríbanlo en un papel. ¿Qué otras palabras pueden escribir con m, l y las vocales?"
+  ],
+  "unidades": [
+    "l",
+    "m"
   ]
 }

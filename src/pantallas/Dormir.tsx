@@ -4,7 +4,8 @@ import { Boton } from '../componentes/Boton';
 import { IconoCasa, IconoOir } from '../arte/Iconos';
 import { usarVertical } from '../componentes/usarVertical';
 import { usarProgreso, cambiarProgreso } from '../datos/progreso';
-import { MISIONES } from '../logica/lecciones';
+import { contenidoDe } from '../logica/lecciones';
+import { mundoActual } from '../logica/planificador';
 import { idInstruccion as I } from '../logica/catalogo';
 import { repetirUltimo, sonar } from '../voz/audio';
 import { decir } from '../voz/voz';
@@ -14,7 +15,8 @@ import { decir } from '../voz/voz';
 export function Dormir({ ir, recien }: { ir: (r: string) => void; recien: boolean }) {
   const vertical = usarVertical();
   const [p] = usarProgreso();
-  const mision = MISIONES[p.misionIndice % MISIONES.length];
+  const misiones = contenidoDe(mundoActual(p)).misiones;
+  const mision = misiones[p.misionIndice % misiones.length];
 
   useEffect(() => {
     void (async () => {

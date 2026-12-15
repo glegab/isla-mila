@@ -1,9 +1,8 @@
-// Recorrido completo del mundo 3 con un navegador automático.
+// Recorrido completo (diagnóstico, mundos 1 a 3 y prácticas) con un navegador automático.
 // Uso: node scripts/recorrido.cjs <url> <carpeta-capturas> [ancho alto]
 // Graba los sonidos imprescindibles con un micrófono simulado y juega las 5 lecciones.
 const { chromium } = require('playwright');
 const path = require('path');
-const mundo = require('../src/contenido/mundo3.json');
 
 const URL = process.argv[2] || 'http://localhost:8765/isla-mila/';
 const OUT = process.argv[3] || '.';
@@ -37,56 +36,93 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   console.log('imprescindibles sin grabar:', faltan);
   await foto('estudio-listo');
 
-  // 2. Jugar
+  // 2. Primera vez: bienvenida y juego inicial (diagnóstico)
   await p.goto(URL + '#/');
   await espera(500);
   await foto('inicio');
   await p.click('[aria-label="Jugar"]');
+  await p.waitForFunction(() => location.hash === '#/diagnostico', null, { timeout: 30000 });
   const vistas = new Set();
-  for (let paso = 0; paso < 120; paso++) {
-    await espera(250);
-    const hash = await p.evaluate(() => location.hash);
-    if (hash.startsWith('#/dormir')) {
-      await espera(800); await foto('dormir');
-      console.log('Mila se fue a dormir tras 3 lecciones');
-      await p.goto(URL + '#/leccion/3-4'); continue;
-    }
-    if (!hash.startsWith('#/leccion/')) {
-      // fin de lección: escena pintándose
-      if (await p.locator('[aria-label="Otra lección"]').count()) {
-        if (!vistas.has('fin')) { vistas.add('fin'); await foto('fin-leccion'); }
-        await p.click('[aria-label="Otra lección"]');
-      }
-      continue;
-    }
-    const id = hash.split('/')[2];
-    if (await p.locator('[aria-label="Otra lección"]').count()) {
-      if (!vistas.has('fin')) { vistas.add('fin'); await foto('fin-leccion'); }
-      if (id === '3-5') { console.log('terminó la lección 3-5'); break; }
-      await p.click('[aria-label="Otra lección"]'); continue;
-    }
-    const piedras = p.locator('.piedras span');
-    if (!(await piedras.count())) continue;
-    const i = await p.evaluate(() => [...document.querySelectorAll('.piedras span')].findIndex((s) => s.classList.contains('actual')));
-    const act = mundo.lecciones.find((l) => l.id === id).actividades[i];
-    if (!act) continue;
-    const clave = `${id}-${i}`;
-    if (vistas.has(clave)) continue;
+  for (let paso = 0; paso < 80; paso++) {
+    if (!(await p.evaluate(() => location.hash === '#/diagnostico'))) break;
+    const q = await actual(p);
+    if (!q) { await espera(200); continue; }
+    const clave = 'diag-' + q.i;
+    if (vistas.has(clave)) { await espera(150); continue; }
     vistas.add(clave);
-    process.stdout.write(`${clave} ${act.tipo} `);
-    await jugar(p, act, foto, vistas);
-    console.log('✓');
+    // oído: responde mal a propósito (para empezar en el mundo 1); letras: bien
+    if (q.act.tipo === 'oido') {
+      await p.waitForSelector('.quien.listo', { timeout: 20000 });
+      if (!vistas.has('f-diag-oido')) { vistas.add('f-diag-oido'); await foto('diag-oido'); }
+      const mala = q.act.opciones.find((o) => o !== q.act.correcta);
+      await p.click(`.tarjeta-dibujo:has(> svg[aria-label="${mala}"])`);
+    } else {
+      await p.waitForSelector('.pesca.listo', { timeout: 20000 });
+      if (!vistas.has('f-diag-letra')) { vistas.add('f-diag-letra'); await foto('diag-letra'); }
+      await p.click(`.pesca .ficha[aria-label="${q.act.sonido}"]`);
+    }
+    process.stdout.write(`diag ${q.i} ${q.act.tipo} ✓  `);
+    await espera(300);
   }
+  await p.waitForFunction(() => location.hash.startsWith('#/leccion/'), null, { timeout: 30000 });
+  const tras = await p.evaluate(() => location.hash);
+  console.log('\ntras el diagnóstico va a:', tras);
+
+  // 3. Lecciones: mundo 1, mundo 2, prácticas generadas y parte del mundo 3
+  const LISTA = (process.env.LECCIONES || '1-1,1-2,1-3,2-1,2-2,2-3,p-1-4,p-2-5,p-3-6,p-3-7,3-1,3-5').split(',');
+  for (const id of LISTA) {
+    await p.goto(URL + '#/leccion/' + id);
+    await espera(300);
+    process.stdout.write(`\n${id}: `);
+    for (let paso = 0; paso < 200; paso++) {
+      const hash = await p.evaluate(() => location.hash);
+      if (hash.startsWith('#/dormir')) { if (!vistas.has('dormir')) { vistas.add('dormir'); await espera(800); await foto('dormir'); } break; }
+      if (await p.locator('[aria-label="Otra lección"]').count()) { if (!vistas.has('fin')) { vistas.add('fin'); await foto('fin-leccion'); } break; }
+      const q = await actual(p);
+      if (!q) { await espera(200); continue; }
+      const clave = `${id}-${q.i}`;
+      if (vistas.has(clave)) { await espera(150); continue; }
+      vistas.add(clave);
+      process.stdout.write(`${q.act.tipo} `);
+      await jugar(p, q.act, foto, vistas);
+    }
+  }
+  console.log('');
+  // 4. Zona de adultos con el estado
+  await p.goto(URL + '#/adultos');
+  await espera(600);
+  await p.screenshot({ path: path.join(OUT, `${ANCHO}x${ALTO}-adultos.png`), fullPage: true });
   console.log(errores.length ? 'ERRORES:\n' + errores.join('\n') : 'sin errores en consola');
   await b.close();
 })();
 
+/** Actividad en pantalla (la app la deja en data-act para las pruebas). */
+async function actual(p) {
+  return p.evaluate(() => {
+    const el = document.querySelector('.actividad[data-act]');
+    if (!el) return null;
+    const i = [...document.querySelectorAll('.piedras span')].findIndex((s) => s.classList.contains('actual'));
+    return { i, act: JSON.parse(el.getAttribute('data-act')) };
+  });
+}
+
 async function avanzo(p) {
-  const antes = await p.evaluate(() => location.hash + '|' + [...document.querySelectorAll('.piedras span')].findIndex((s) => s.classList.contains('actual')));
+  try { await avanzo1(p); } catch (e) {
+    const estado = await p.evaluate(() => ({ hash: location.hash, act: document.querySelector('.actividad')?.getAttribute('data-act'), html: document.querySelector('.zona')?.innerHTML.slice(0, 600) }));
+    await p.screenshot({ path: path.join(OUT, 'ATASCO.png') });
+    console.log('\nATASCO', JSON.stringify(estado));
+    throw e;
+  }
+}
+let antesAct = null; // estado al empezar la actividad actual
+const estadoPantalla = (p) => p.evaluate(() => location.hash + '|' + [...document.querySelectorAll('.piedras span')].findIndex((s) => s.classList.contains('actual')));
+async function avanzo1(p) {
+  const antes = antesAct ?? await p.evaluate(() => location.hash + '|' + [...document.querySelectorAll('.piedras span')].findIndex((s) => s.classList.contains('actual')));
   await p.waitForFunction((a) => location.hash + '|' + [...document.querySelectorAll('.piedras span')].findIndex((s) => s.classList.contains('actual')) !== a, antes, { timeout: 25000 });
 }
 
 async function jugar(p, act, foto, vistas) {
+  antesAct = await estadoPantalla(p);
   const primera = (t) => { if (vistas.has('foto-' + t)) return false; vistas.add('foto-' + t); return true; };
   if (act.tipo === 'pesca') {
     await p.waitForSelector('.pesca .ficha');
@@ -135,7 +171,7 @@ async function jugar(p, act, foto, vistas) {
     await p.waitForSelector('.lee-opciones.visible .tarjeta-dibujo', { timeout: 20000 });
     if (primera(act.texto.includes(' ') ? 'lee-frase' : 'lee')) await foto(act.texto.includes(' ') ? 'lee-frase' : 'lee');
     const etiqueta = act.texto.replace(/[.¡!,]/g, '').replace(/^mila$/i, 'Mila');
-    await p.click(`.tarjeta-dibujo:has(svg[aria-label="${etiqueta}"])`);
+    await p.click(`.tarjeta-dibujo:has(> svg[aria-label="${etiqueta}"])`);
     await espera(500);
     if (primera('lee-bien')) await foto('lee-bien');
     await avanzo(p);
@@ -151,6 +187,29 @@ async function jugar(p, act, foto, vistas) {
     await p.waitForSelector('.pregunta .tarjeta-dibujo');
     if (primera('pregunta')) await foto('pregunta');
     await p.click('.pregunta .tarjeta-dibujo[aria-label="miel"]');
+    await avanzo(p);
+  } else if (act.tipo === 'quien') {
+    await p.waitForSelector('.quien.listo', { timeout: 30000 });
+    if (primera('quien-' + act.modo)) await foto('quien-' + act.modo);
+    await p.click(`.tarjeta-dibujo:has(> svg[aria-label="${act.correcta}"])`);
+    await avanzo(p);
+  } else if (act.tipo === 'saltos') {
+    await p.waitForSelector('.saltos.listo', { timeout: 20000 });
+    const piedras = p.locator('.saltos-piedra');
+    for (let k = 0; k < act.silabas.length; k++) { await piedras.nth(k).click(); await espera(150); }
+    if (primera('saltos')) await foto('saltos');
+    await p.click('[aria-label="La otra orilla"]');
+    await avanzo(p);
+  } else if (act.tipo === 'arma') {
+    await p.waitForSelector('.arma.listo', { timeout: 20000 });
+    if (primera('arma')) await foto('arma');
+    for (let k = 0; k < 8; k++) {
+      const falta = await p.evaluate(() => document.querySelector('.arma')?.getAttribute('data-falta') ?? '');
+      if (!falta) break;
+      await p.click(`.arma-fichas .ficha[aria-label="${falta}"]:not(:disabled)`);
+      await espera(400);
+      if (k === 1 && primera('arma-medio')) await foto('arma-medio');
+    }
     await avanzo(p);
   } else if (act.tipo === 'fiesta') {
     await p.waitForSelector('.fiesta-nombre.lista', { timeout: 15000 });

@@ -1,8 +1,8 @@
 // Lista de todo lo que se puede grabar en el Estudio de voz.
 import sonidos from '../contenido/sonidos.json';
 import instrucciones from '../contenido/instrucciones.json';
-import { BANCO } from './progresion';
-import { LECCIONES, LIBROS, unir, type Actividad } from './lecciones';
+import { BANCO, MUNDOS } from './progresion';
+import { LECCIONES, LIBROS, PRACTICA_OIDO, ULTIMO_MUNDO, unir, type Actividad } from './lecciones';
 import { analizar } from './grafemas';
 
 export type TipoGrabacion = 'sonido' | 'silaba' | 'palabra' | 'frase' | 'instruccion';
@@ -34,6 +34,7 @@ export function construirCatalogo(): ItemGrabacion[] {
   const silabas = new Set<string>();
   const palabras = new Set<string>(BANCO['3'].palabras.map((p) => p.toLowerCase()));
   const frases = new Set<string>();
+  const silabasOpcionales = new Set<string>(); // para practicar más (Saltos y lecciones de práctica)
 
   for (const l of LECCIONES) {
     for (const a of l.actividades) {
@@ -52,8 +53,16 @@ export function construirCatalogo(): ItemGrabacion[] {
         }
       }
       if (a.tipo === 'libro') LIBROS[a.libro].paginas.forEach((p) => frases.add(p.texto));
+      if (a.tipo === 'quien') { palabras.add(a.modelo); a.opciones.forEach((o) => palabras.add(o)); if (a.sonido) sonidosUsados.add(a.sonido); }
+      if (a.tipo === 'saltos') { palabras.add(a.palabra); a.silabas.forEach((x) => silabasOpcionales.add(x)); }
+      if (a.tipo === 'arma') { palabras.add(a.palabra); requisitos(a).forEach((r) => sonidosUsados.add(r.slice(7))); }
     }
   }
+  for (const q of [...PRACTICA_OIDO.inicio, ...PRACTICA_OIDO.rima]) { palabras.add(q.modelo); q.opciones.forEach((o) => palabras.add(o)); }
+  for (const q of PRACTICA_OIDO.silabas) { palabras.add(q.palabra); q.silabas.forEach((x) => silabasOpcionales.add(x)); }
+  // sílabas consonante + vocal de las letras ya enseñadas
+  const consonantes = MUNDOS.filter((m) => m.id <= ULTIMO_MUNDO).flatMap((m) => m.ensena).filter((u) => u.length === 1 && !'aeiou'.includes(u));
+  for (const c of consonantes) for (const v of 'aeiou') silabasOpcionales.add(c + v);
 
   const items: ItemGrabacion[] = [];
   for (const u of [...sonidosUsados].sort()) {
@@ -62,6 +71,10 @@ export function construirCatalogo(): ItemGrabacion[] {
   }
   for (const s of [...silabas].sort()) {
     items.push({ id: idSilaba(s), tipo: 'silaba', texto: s, guia: `Dilo como una sola sílaba, natural y clara: «${s}».`, imprescindible: true });
+  }
+  for (const s of [...silabasOpcionales].sort()) {
+    if (silabas.has(s)) continue;
+    items.push({ id: idSilaba(s), tipo: 'silaba', texto: s, guia: `Opcional. Dilo como un pedacito de palabra: «${s}».`, imprescindible: false });
   }
   for (const p of [...palabras].sort((a, b) => a.localeCompare(b, 'es'))) {
     items.push({ id: idPalabra(p), tipo: 'palabra', texto: p, guia: 'Dila natural, con alegría.', imprescindible: false });
@@ -87,6 +100,9 @@ export function requisitos(a: Actividad): string[] {
       return a.partes.every((p) => p.length === 1)
         ? [...a.partes.map(idSonido), idSilaba(unir(a.partes))]
         : a.partes.map(idSilaba);
+    case 'arma': return [...new Set([...analizar(a.palabra).map((g) => g.unidad), ...(a.extra ? [a.extra] : [])])].map(idSonido);
+    case 'quien': return [];
+    case 'saltos': return [];
     default: return [];
   }
 }

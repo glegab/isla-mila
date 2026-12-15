@@ -1,0 +1,627 @@
+{
+  "_ayuda": "Mundo 1: solo oído, sin letras. Sonido inicial, rimas y sílabas. Las palabras se escuchan; los dibujos ayudan a saber de qué se habla (aquí no se lee).",
+  "unidades": [
+    "oido:inicio",
+    "oido:rima",
+    "oido:silabas"
+  ],
+  "lecciones": [
+    {
+      "id": "1-1",
+      "nueva": "sonido inicial",
+      "pinta": [
+        "cielo"
+      ],
+      "actividades": [
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "mamá",
+          "sonido": "m",
+          "opciones": [
+            "mula",
+            "sol",
+            "oso"
+          ],
+          "correcta": "mula"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "sol",
+          "silabas": [
+            "sol"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "sapo",
+          "opciones": [
+            "sol",
+            "pato",
+            "luna"
+          ],
+          "correcta": "sol"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "luna",
+          "silabas": [
+            "lu",
+            "na"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "pato",
+          "opciones": [
+            "gato",
+            "pera",
+            "uva"
+          ],
+          "correcta": "pera"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "pato",
+          "silabas": [
+            "pa",
+            "to"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "luna",
+          "sonido": "l",
+          "opciones": [
+            "nuez",
+            "lima",
+            "pez"
+          ],
+          "correcta": "lima"
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "oso",
+          "sonido": "o",
+          "opciones": [
+            "ola",
+            "isla",
+            "uva"
+          ],
+          "correcta": "ola"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "elefante",
+          "silabas": [
+            "e",
+            "le",
+            "fan",
+            "te"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-2",
+      "nueva": "rimas",
+      "actividades": [
+        {
+          "tipo": "quien",
+          "modo": "rima",
+          "modelo": "pato",
+          "opciones": [
+            "sol",
+            "gato",
+            "luna"
+          ],
+          "correcta": "gato"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "mula",
+          "silabas": [
+            "mu",
+            "la"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "rima",
+          "modelo": "luna",
+          "opciones": [
+            "cuna",
+            "pera",
+            "oso"
+          ],
+          "correcta": "cuna"
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "pera",
+          "opciones": [
+            "sol",
+            "pez",
+            "lima"
+          ],
+          "correcta": "pez"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "gato",
+          "silabas": [
+            "ga",
+            "to"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "rima",
+          "modelo": "pez",
+          "opciones": [
+            "mula",
+            "isla",
+            "nuez"
+          ],
+          "correcta": "nuez"
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "miel",
+          "sonido": "m",
+          "opciones": [
+            "muela",
+            "ala",
+            "uva"
+          ],
+          "correcta": "muela"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "iglú",
+          "silabas": [
+            "i",
+            "glú"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "rima",
+          "modelo": "gato",
+          "opciones": [
+            "cuna",
+            "pato",
+            "sapo"
+          ],
+          "correcta": "pato"
+        }
+      ]
+    },
+    {
+      "id": "1-3",
+      "nueva": "todo junto",
+      "pinta": [
+        "montanas"
+      ],
+      "actividades": [
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "abeja",
+          "sonido": "a",
+          "opciones": [
+            "oso",
+            "ala",
+            "uva"
+          ],
+          "correcta": "ala"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "uva",
+          "silabas": [
+            "u",
+            "va"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "rima",
+          "modelo": "cuna",
+          "opciones": [
+            "luna",
+            "gato",
+            "pez"
+          ],
+          "correcta": "luna"
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "estrella",
+          "sonido": "e",
+          "opciones": [
+            "isla",
+            "elefante",
+            "ola"
+          ],
+          "correcta": "elefante"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "sapo",
+          "silabas": [
+            "sa",
+            "po"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "iguana",
+          "sonido": "i",
+          "opciones": [
+            "uva",
+            "oso",
+            "isla"
+          ],
+          "correcta": "isla"
+        },
+        {
+          "tipo": "quien",
+          "modo": "rima",
+          "modelo": "nuez",
+          "opciones": [
+            "pez",
+            "sol",
+            "mula"
+          ],
+          "correcta": "pez"
+        },
+        {
+          "tipo": "saltos",
+          "palabra": "isla",
+          "silabas": [
+            "is",
+            "la"
+          ]
+        },
+        {
+          "tipo": "quien",
+          "modo": "inicio",
+          "modelo": "uña",
+          "sonido": "u",
+          "opciones": [
+            "ala",
+            "uva",
+            "elefante"
+          ],
+          "correcta": "uva"
+        }
+      ]
+    }
+  ],
+  "practica": {
+    "inicio": [
+      {
+        "modelo": "mamá",
+        "sonido": "m",
+        "opciones": [
+          "mula",
+          "sol",
+          "oso"
+        ],
+        "correcta": "mula"
+      },
+      {
+        "modelo": "sapo",
+        "opciones": [
+          "sol",
+          "pato",
+          "luna"
+        ],
+        "correcta": "sol"
+      },
+      {
+        "modelo": "pato",
+        "opciones": [
+          "gato",
+          "pera",
+          "uva"
+        ],
+        "correcta": "pera"
+      },
+      {
+        "modelo": "luna",
+        "sonido": "l",
+        "opciones": [
+          "nuez",
+          "lima",
+          "pez"
+        ],
+        "correcta": "lima"
+      },
+      {
+        "modelo": "oso",
+        "sonido": "o",
+        "opciones": [
+          "ola",
+          "isla",
+          "uva"
+        ],
+        "correcta": "ola"
+      },
+      {
+        "modelo": "pera",
+        "opciones": [
+          "sol",
+          "pez",
+          "lima"
+        ],
+        "correcta": "pez"
+      },
+      {
+        "modelo": "miel",
+        "sonido": "m",
+        "opciones": [
+          "muela",
+          "ala",
+          "uva"
+        ],
+        "correcta": "muela"
+      },
+      {
+        "modelo": "abeja",
+        "sonido": "a",
+        "opciones": [
+          "oso",
+          "ala",
+          "uva"
+        ],
+        "correcta": "ala"
+      },
+      {
+        "modelo": "estrella",
+        "sonido": "e",
+        "opciones": [
+          "isla",
+          "elefante",
+          "ola"
+        ],
+        "correcta": "elefante"
+      },
+      {
+        "modelo": "iguana",
+        "sonido": "i",
+        "opciones": [
+          "uva",
+          "oso",
+          "isla"
+        ],
+        "correcta": "isla"
+      },
+      {
+        "modelo": "uña",
+        "sonido": "u",
+        "opciones": [
+          "ala",
+          "uva",
+          "elefante"
+        ],
+        "correcta": "uva"
+      },
+      {
+        "modelo": "lápiz",
+        "sonido": "l",
+        "opciones": [
+          "luna",
+          "sapo",
+          "oso"
+        ],
+        "correcta": "luna"
+      },
+      {
+        "modelo": "sopa",
+        "opciones": [
+          "pato",
+          "sapo",
+          "miel"
+        ],
+        "correcta": "sapo"
+      },
+      {
+        "modelo": "mesa",
+        "sonido": "m",
+        "opciones": [
+          "miel",
+          "pez",
+          "gato"
+        ],
+        "correcta": "miel"
+      }
+    ],
+    "rima": [
+      {
+        "modelo": "pato",
+        "opciones": [
+          "sol",
+          "gato",
+          "luna"
+        ],
+        "correcta": "gato"
+      },
+      {
+        "modelo": "luna",
+        "opciones": [
+          "cuna",
+          "pera",
+          "oso"
+        ],
+        "correcta": "cuna"
+      },
+      {
+        "modelo": "pez",
+        "opciones": [
+          "mula",
+          "isla",
+          "nuez"
+        ],
+        "correcta": "nuez"
+      },
+      {
+        "modelo": "gato",
+        "opciones": [
+          "cuna",
+          "pato",
+          "sapo"
+        ],
+        "correcta": "pato"
+      },
+      {
+        "modelo": "cuna",
+        "opciones": [
+          "luna",
+          "gato",
+          "pez"
+        ],
+        "correcta": "luna"
+      },
+      {
+        "modelo": "nuez",
+        "opciones": [
+          "pez",
+          "sol",
+          "mula"
+        ],
+        "correcta": "pez"
+      },
+      {
+        "modelo": "cuna",
+        "opciones": [
+          "sol",
+          "luna",
+          "pato"
+        ],
+        "correcta": "luna"
+      }
+    ],
+    "silabas": [
+      {
+        "palabra": "sol",
+        "silabas": [
+          "sol"
+        ]
+      },
+      {
+        "palabra": "pez",
+        "silabas": [
+          "pez"
+        ]
+      },
+      {
+        "palabra": "miel",
+        "silabas": [
+          "miel"
+        ]
+      },
+      {
+        "palabra": "luna",
+        "silabas": [
+          "lu",
+          "na"
+        ]
+      },
+      {
+        "palabra": "pato",
+        "silabas": [
+          "pa",
+          "to"
+        ]
+      },
+      {
+        "palabra": "gato",
+        "silabas": [
+          "ga",
+          "to"
+        ]
+      },
+      {
+        "palabra": "uva",
+        "silabas": [
+          "u",
+          "va"
+        ]
+      },
+      {
+        "palabra": "oso",
+        "silabas": [
+          "o",
+          "so"
+        ]
+      },
+      {
+        "palabra": "isla",
+        "silabas": [
+          "is",
+          "la"
+        ]
+      },
+      {
+        "palabra": "pera",
+        "silabas": [
+          "pe",
+          "ra"
+        ]
+      },
+      {
+        "palabra": "mula",
+        "silabas": [
+          "mu",
+          "la"
+        ]
+      },
+      {
+        "palabra": "loma",
+        "silabas": [
+          "lo",
+          "ma"
+        ]
+      },
+      {
+        "palabra": "muela",
+        "silabas": [
+          "mue",
+          "la"
+        ]
+      },
+      {
+        "palabra": "elefante",
+        "silabas": [
+          "e",
+          "le",
+          "fan",
+          "te"
+        ]
+      },
+      {
+        "palabra": "paloma",
+        "silabas": [
+          "pa",
+          "lo",
+          "ma"
+        ]
+      }
+    ]
+  },
+  "misiones": [
+    "Jueguen a las rimas: uno dice una palabra (gato) y el otro busca una que termine igual (pato, zapato).",
+    "Aplaudan los pedacitos de sus nombres: Ma-ri-a-na, Pe-dro. ¿Quién tiene más aplausos?",
+    "Busquen en la casa cosas que empiecen con el mismo sonido que su nombre."
+  ]
+}

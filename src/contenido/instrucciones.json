@@ -27,5 +27,19 @@
   "leccion_fin": "¡Terminamos! Mira lo que pintaste.",
   "dormir": "Mila tiene sueño. Jugamos de nuevo más tarde. ¡Gracias por ayudarme!",
   "durmiendo": "Shhh, Mila está durmiendo. Vuelve más tarde.",
-  "bienvenida": "¡Hola! Soy Mila. El viento se llevó las letras y mi isla perdió su color. Cuando lees, la isla vuelve a pintarse. ¿Vamos?"
+  "bienvenida": "¡Hola! Soy Mila. El viento se llevó las letras y mi isla perdió su color. Cuando lees, la isla vuelve a pintarse. ¿Vamos?",
+  "quien_inicio_sonido": "¿Cuál empieza con este sonido?",
+  "quien_inicio_palabra": "¿Cuál empieza igual que",
+  "quien_rima": "¿Cuál termina igual que",
+  "quien_bien": "¡Sí! Empiezan igual.",
+  "rima_bien": "¡Sí! Terminan igual.",
+  "saltos": "Ayuda a Mila a cruzar el río. Toca una piedra por cada pedacito de la palabra. Cuando termines, toca la otra orilla.",
+  "saltos_orilla": "Cuando termines, toca la otra orilla.",
+  "saltos_bien": "¡Contaste bien los pedacitos!",
+  "saltos_otra": "Escucha los pedacitos y cuéntalos otra vez.",
+  "arma": "Arma la palabra con las letras. Escucha:",
+  "arma_bien": "¡Armaste la palabra!",
+  "diagnostico_inicio": "Vamos a jugar un ratito para que yo sepa qué sabes. Si no sabes, no importa: toca el que te parezca.",
+  "diagnostico_listo": "¡Gracias! Ya sé por dónde empezar.",
+  "gracias": "¡Gracias!"
 }

@@ -32,7 +32,13 @@ Mientras falte un sonido, los juegos que lo usan simplemente no aparecen.
 
 ## Zona de adultos
 
-En la esquina superior derecha hay un candado pequeño. **Mantenlo presionado 3 segundos** y luego responde la suma. Ahí está el Estudio de voz, cómo va con cada sonido, el estado del dispositivo y botones para ir directo a una lección o «despertar a Mila» si quieres que juegue otra vez el mismo día.
+En la esquina superior derecha hay un candado pequeño. **Mantenlo presionado 3 segundos** y luego responde la suma. Ahí está el Estudio de voz, en qué mundo va, una sugerencia para la semana, cómo va con cada sonido (dominado, en práctica o frágil, y con qué lo confunde), el estado del dispositivo y botones para ir directo a una lección o «despertar a Mila» si quieres que juegue otra vez el mismo día.
+
+## La primera vez: el juego inicial
+
+La primera vez que toca «Jugar», Mila la saluda y le propone un juego tranquilo de unos 3 minutos: escuchar con qué sonido empiezan palabras y pescar vocales (y la m y la l si sabe las vocales). No hay «bien» ni «mal»: así la app sabe dónde empezar (mundo 1: oído; mundo 2: vocales; mundo 3: m y l). Puedes repetirlo desde la zona de adultos.
+
+Después, la app decide sola: primero las lecciones de cada mundo y luego lecciones de práctica que mezclan lo que ya sabe con lo que le cuesta, y repasan lo aprendido a los 1, 3, 7 y 14 días. Se pasa al mundo siguiente cuando domina lo del actual (9 de 10 a la primera, en al menos 2 días distintos), así que es normal quedarse varios días en un mundo.
 
 ## Cómo es una sesión
 

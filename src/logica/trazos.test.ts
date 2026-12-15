@@ -10,7 +10,7 @@ function recorrer(t: Punto[], desvio = 0) {
 
 describe('Camino de la letra', () => {
   it('hay trazos para l, m, L y M', () => {
-    for (const k of ['l', 'm', 'L', 'M']) expect(TRAZOS[k].length).toBeGreaterThan(0);
+    for (const k of ['l', 'm', 'L', 'M', 'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']) expect(TRAZOS[k].length).toBeGreaterThan(0);
   });
   it('seguir el trazo lo completa, aun con un dedo algo desviado', () => {
     for (const trazos of Object.values(TRAZOS)) for (const t of trazos) {

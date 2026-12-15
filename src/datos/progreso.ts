@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { leer, guardar } from './almacen';
 import type { Sesion } from '../logica/sesion';
 import type { Parte } from '../arte/Escena';
+import { migrar, type Diagnostico } from '../logica/planificador';
 
 export interface Intento {
   unidad: string; // grafema, sílaba o palabra
@@ -21,6 +22,8 @@ export interface Progreso {
   fiestaMila: boolean;
   misionIndice: number;
   leccionesCompletadas: number;
+  diagnostico?: Diagnostico;
+  migrado?: boolean;
 }
 
 const VACIO: Progreso = { leccionesHechas: [], pintadas: [], intentos: [], fiestaMila: false, misionIndice: 0, leccionesCompletadas: 0 };
@@ -30,6 +33,7 @@ const oyentes = new Set<(p: Progreso) => void>();
 
 export async function cargarProgreso() {
   try { actual = { ...VACIO, ...(await leer<Progreso>('estado', 'progreso')) }; } catch { actual = VACIO; }
+  actual = migrar(actual, Date.now()); // quien venía jugando el mundo 3
   cargado = true;
   oyentes.forEach((f) => f(actual));
   return actual;

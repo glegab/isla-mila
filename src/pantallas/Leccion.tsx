@@ -4,9 +4,9 @@ import { Escena, type Parte } from '../arte/Escena';
 import { Boton } from '../componentes/Boton';
 import { IconoCasa, IconoJugar } from '../arte/Iconos';
 import { usarVertical } from '../componentes/usarVertical';
-import { LECCIONES, type Actividad } from '../logica/lecciones';
+import { type Actividad } from '../logica/lecciones';
 import { idInstruccion as I, requisitos } from '../logica/catalogo';
-import { PINTA, siguienteLeccion } from '../logica/camino';
+import { estadoDe, obtenerLeccion, siguiente as siguienteRuta } from '../logica/planificador';
 import { empezarLeccion, terminarLeccion } from '../logica/sesion';
 import { cambiarProgreso, progreso } from '../datos/progreso';
 import { estaGrabada, detener, sonar } from '../voz/audio';
@@ -17,6 +17,9 @@ import { Puente } from '../juegos/Puente';
 import { Lee } from '../juegos/Lee';
 import { Libro } from '../juegos/Libro';
 import { Fiesta } from '../juegos/Fiesta';
+import { Quien } from '../juegos/Quien';
+import { Saltos } from '../juegos/Saltos';
+import { Arma } from '../juegos/Arma';
 import { esperar } from '../juegos/comun';
 
 function Actividad({ act, alTerminar }: { act: Actividad; alTerminar: () => void }) {
@@ -28,6 +31,9 @@ function Actividad({ act, alTerminar }: { act: Actividad; alTerminar: () => void
     case 'lee': return <Lee act={act} alTerminar={alTerminar} />;
     case 'libro': return <Libro act={act} alTerminar={alTerminar} />;
     case 'fiesta': return <Fiesta act={act} alTerminar={alTerminar} />;
+    case 'quien': return <Quien act={act} alTerminar={alTerminar} />;
+    case 'saltos': return <Saltos act={act} alTerminar={alTerminar} />;
+    case 'arma': return <Arma act={act} alTerminar={alTerminar} />;
   }
 }
 
@@ -35,7 +41,8 @@ function Actividad({ act, alTerminar }: { act: Actividad; alTerminar: () => void
 export const usables = (acts: Actividad[]) => acts.filter((a) => requisitos(a).every(estaGrabada));
 
 export function Leccion({ id, ir }: { id: string; ir: (r: string) => void }) {
-  const leccion = LECCIONES.find((l) => l.id === id) ?? LECCIONES[0];
+  // las lecciones de práctica se generan una vez, al abrirlas
+  const leccion = useMemo(() => obtenerLeccion(id, { estado: estadoDe(progreso()), ahora: Date.now(), grabada: estaGrabada }), [id]);
   const acts = useMemo(() => usables(leccion.actividades), [leccion]);
   const [i, setI] = useState(0);
   const [fin, setFin] = useState<{ nuevas: Parte[]; antes: Parte[]; dormir: boolean } | null>(null);
@@ -48,7 +55,7 @@ export function Leccion({ id, ir }: { id: string; ir: (r: string) => void }) {
   const terminar = () => {
     const p = progreso();
     const r = terminarLeccion(p.sesion ?? empezarLeccion(undefined, Date.now()), Date.now());
-    const nuevas = (PINTA[leccion.id] ?? []).filter((x) => !p.pintadas.includes(x));
+    const nuevas = (leccion.pinta ?? []).filter((x) => !p.pintadas.includes(x));
     setFin({ nuevas, antes: p.pintadas, dormir: r.dormir });
     void cambiarProgreso((q) => ({
       ...q,
@@ -67,7 +74,10 @@ export function Leccion({ id, ir }: { id: string; ir: (r: string) => void }) {
   if (!acts.length) return null;
   return (
     <Juego avance={i} total={acts.length} alSalir={() => ir('')}>
-      <Actividad key={`${id}-${i}`} act={acts[i]} alTerminar={siguiente} />
+      {/* data-act: solo para las pruebas automáticas */}
+      <div className="actividad" data-act={JSON.stringify(acts[i])}>
+        <Actividad key={`${id}-${i}`} act={acts[i]} alTerminar={siguiente} />
+      </div>
     </Juego>
   );
 }
@@ -98,7 +108,7 @@ function FinLeccion({ nuevas, antes, dormir, ir }: { nuevas: Parte[]; antes: Par
         <>
           <Boton etiqueta="Volver al inicio" className="pos-casa" onClick={() => ir('')}><IconoCasa /></Boton>
           <Boton etiqueta="Otra lección" tipo="principal" className="pos-principal"
-            onClick={() => ir('leccion/' + siguienteLeccion(progreso().leccionesHechas, progreso().leccionesCompletadas))}>
+            onClick={() => ir(siguienteRuta(progreso()))}>
             <IconoJugar />
           </Boton>
         </>
