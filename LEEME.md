@@ -4,9 +4,9 @@ Una app para aprender a leer jugando, en español de Chile. Funciona sin interne
 
 ## Cómo abrirla
 
-Entra a la dirección de la app (la encuentras arriba a la derecha de esta página de GitHub, en «About», o en *Settings → Pages*). Tiene esta forma:
+Entra a la dirección de la app:
 
-`https://TU-USUARIO.github.io/isla-mila/`
+**https://glegab.github.io/isla-mila/**
 
 ## Cómo instalarla en la tablet o el teléfono (Android con Chrome)
 
