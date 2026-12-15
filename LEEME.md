@@ -18,9 +18,25 @@ Entra a la dirección de la app:
 
 Si no aparece la voz en español: *Ajustes → Sistema → Idioma → Salida de texto a voz* e instala el español.
 
+## Antes de que juegue: graba los sonidos (15 minutos, una sola vez)
+
+La voz del teléfono no sabe decir sonidos sueltos (dice «eme» en vez de «mmm»), así que los sonidos los grabas tú.
+
+1. Entra a la **zona de adultos** (ver abajo) y toca **«Abrir el Estudio de voz»**.
+2. Chrome te pedirá permiso para usar el micrófono: toca **Permitir**.
+3. En **Sonidos** y **Sílabas** (las imprescindibles), toca **● Grabar**, di lo que aparece escrito y toca **■ Listo**. Se escucha de inmediato; si no te gusta, graba de nuevo.
+4. Arriba dice cuántas faltan. Cuando aparece **✅**, está todo listo para jugar.
+5. Las palabras, frases y lo que dice Mila son opcionales: si no las grabas, habla la voz del dispositivo.
+
+Mientras falte un sonido, los juegos que lo usan simplemente no aparecen.
+
 ## Zona de adultos
 
-En la esquina superior derecha hay un candado pequeño. **Mantenlo presionado 3 segundos** y luego responde la suma. Ahí está el estado del dispositivo y, en las próximas fases, el progreso, el estudio de voz y el respaldo.
+En la esquina superior derecha hay un candado pequeño. **Mantenlo presionado 3 segundos** y luego responde la suma. Ahí está el Estudio de voz, cómo va con cada sonido, el estado del dispositivo y botones para ir directo a una lección o «despertar a Mila» si quieres que juegue otra vez el mismo día.
+
+## Cómo es una sesión
+
+Cada lección dura 3 a 4 minutos. Tras 3 lecciones (o 15 minutos), Mila se va a dormir y les deja una **Misión con mi adulto** para hacer sin pantalla. Puede volver a jugar 2 horas después. Lo ideal es que estés a su lado: pídele que lea en voz alta antes de tocar.
 
 ## Cómo se actualiza
 

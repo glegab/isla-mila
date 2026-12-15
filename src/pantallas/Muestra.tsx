@@ -4,6 +4,7 @@ import { Mila } from '../arte/Mila';
 import { IconoJugar, IconoOir, IconoSiguiente } from '../arte/Iconos';
 import { C } from '../arte/paleta';
 import { Boton } from '../componentes/Boton';
+import { DIBUJOS } from '../arte/Dibujos';
 
 // Muestra de arte para aprobación: cada elemento en gris (sin color) y en color.
 export function Muestra({ ir }: { ir: (r: string) => void }) {
@@ -56,6 +57,16 @@ export function Muestra({ ir }: { ir: (r: string) => void }) {
         <p>Pruébalo: cada toque pinta una parte, como pasará al leer una palabra.</p>
         <div className="marco grande" onClick={() => { const s = PARTES.find((p) => !demo.has(p)); setDemo(s ? new Set(demo).add(s) : new Set()); }}>
           <Escena pintadas={demo} />
+        </div>
+      </section>
+
+      <section>
+        <h2>5. Dibujos del mundo 3</h2>
+        <p>Aparecen en gris mientras lee y se pintan cuando acierta.</p>
+        <div className="galeria">
+          {Object.entries(DIBUJOS).map(([k, f]) => (
+            <figure key={k}><div className="marco-dibujo">{f(false)}</div><figcaption>{k}</figcaption></figure>
+          ))}
         </div>
       </section>
 

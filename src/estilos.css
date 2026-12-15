@@ -109,3 +109,176 @@ button { font-family: inherit; color: inherit; }
 .paleta { display: flex; flex-wrap: wrap; gap: 14px; }
 .paleta div { display: flex; flex-direction: column; align-items: center; font-size: 15px; }
 .paleta span { width: 64px; height: 64px; border-radius: 14px; border: 2px solid var(--calafate); }
+
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.galeria figure { margin: 0; text-align: center; font-size: 15px; color: #6b6282; }
+.marco-dibujo { background: #fff; border: 2px solid var(--cielo); border-radius: 16px; padding: 6px; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.marco-dibujo svg, .dibujo { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* =========================================================
+   Juegos (fase 2)
+   ========================================================= */
+.juego { position: fixed; inset: 0; overflow: hidden; background: var(--nieve); user-select: none; -webkit-user-select: none; touch-action: none; }
+.juego .zona { position: absolute; inset: 0; }
+.pos-salir { position: absolute; z-index: 5; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
+.juego .pos-oir { z-index: 5; }
+.piedras { position: absolute; z-index: 4; top: max(50px, calc(env(safe-area-inset-top) + 40px)); left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.piedras span { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--calafate); background: var(--nieve); }
+.piedras .hecha { background: var(--coiron); }
+.piedras .actual { background: var(--cielo); transform: scale(1.25); }
+@media (max-width: 520px) { .piedras { gap: 6px; top: 132px; } .piedras span { width: 12px; height: 12px; border-width: 2px; } }
+
+/* Ficha de letra o sílaba */
+.ficha {
+  --t: clamp(96px, 19vmin, 176px);
+  width: var(--t); height: var(--t); border-radius: 26%; border: 4px solid var(--calafate); background: var(--nieve);
+  font-family: 'Andika', sans-serif; font-size: calc(var(--t) * .7); line-height: 1; color: var(--calafate);
+  display: grid; place-items: center; padding: 0 0 .1em; cursor: pointer; touch-action: none;
+  box-shadow: 0 6px 0 rgba(59, 46, 90, .22); transition: transform 300ms ease-out, background-color 300ms, box-shadow 300ms, opacity 300ms;
+}
+.ficha-larga { width: auto; min-width: var(--t); padding: 0 .22em .1em; }
+.ficha:disabled { cursor: default; }
+.ficha.sonando { background: var(--coironClaro, #FBE6B0); }
+.ficha.pista { box-shadow: 0 0 0 8px rgba(242, 193, 78, .75), 0 6px 0 rgba(59, 46, 90, .22); }
+.titubea { animation: titubea 360ms ease-in-out; }
+@keyframes titubea { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-5deg); } 70% { transform: rotate(5deg); } }
+
+/* Pesca de letras */
+.pesca { position: absolute; inset: 0; background: var(--cielo); }
+.pesca-agua { position: absolute; left: 0; right: 0; top: 46%; bottom: 0; background: var(--lago); border-top: 4px solid var(--calafate); }
+.pesca-agua::before { content: ''; position: absolute; left: 8%; right: 8%; top: 30%; height: 4px; border-radius: 4px; background: #5E9DB3; box-shadow: 120px 60px 0 #5E9DB3, -60px 120px 0 #5E9DB3; }
+.pesca-mila { position: absolute; left: 3%; top: calc(46% - min(24vmin, 210px) * 1.02); width: min(24vmin, 210px); }
+.pesca-opciones { position: absolute; left: 0; right: 0; top: 50%; display: flex; justify-content: center; align-items: flex-start; gap: clamp(20px, 5vw, 64px); padding: 0 16px 0 calc(min(24vmin, 210px) * .6); }
+.boya { transition: transform 300ms ease-out, opacity 300ms; }
+.boya.pescada { transform: translateY(-38%) scale(1.08); }
+.boya.se-va { opacity: .2; }
+.sedal { display: none; }
+@media (orientation: portrait) {
+  .pesca-mila { left: 50%; transform: translateX(-50%); width: min(36vw, 200px); top: calc(46% - min(36vw, 200px) * 1.02); }
+  .pesca-opciones { padding: 0 12px; flex-wrap: wrap; top: 52%; }
+}
+
+/* Presentación de una letra */
+.presenta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(20px, 5vw, 60px); padding: 120px 20px 150px; flex-wrap: wrap; }
+.presenta-letras { display: flex; align-items: flex-end; gap: 24px; }
+.ficha-gigante { --t: clamp(150px, 34vmin, 300px); }
+.ficha-mayuscula { --t: clamp(96px, 20vmin, 170px); }
+.presenta-ejemplo { width: clamp(150px, 30vmin, 280px); opacity: 0; transition: opacity 400ms; }
+.presenta-ejemplo.visible { opacity: 1; }
+
+/* Camino de la letra */
+.camino { position: absolute; inset: 0; display: grid; place-items: center; padding: 116px 16px 24px; }
+.camino-caja { width: min(calc(100vh - 150px), 88vw, 640px); height: min(calc(100vh - 150px), 88vw, 640px); background: #fff; border: 4px solid var(--cielo); border-radius: 28px; touch-action: none; }
+.huella { transition: stroke 400ms; }
+.punto-aviso { animation: pulso 400ms ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes pulso { 50% { transform: scale(1.6); } }
+.camino-papel { position: absolute; bottom: 24px; right: 32px; font-size: 56px; margin: 0; }
+
+/* El puente */
+.puente { position: absolute; inset: 0; }
+.puente-fondo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tablon { transition: fill 400ms; }
+.puente-fila { position: absolute; left: 0; right: 0; bottom: 34.7%; height: 0; }
+.puente-ficha { position: absolute; bottom: 0; }
+.puente-ficha:not(.movil) { left: 70.5%; }
+.puente-ficha.movil { left: 17%; z-index: 3; touch-action: none; cursor: grab; }
+.puente-ficha.suave { transition: transform 400ms ease-in-out; }
+.puente-ficha.arrastrando { cursor: grabbing; }
+.puente-ficha.arrastrando .ficha { box-shadow: 0 12px 0 rgba(59, 46, 90, .18); }
+.flecha-ayuda { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); font-size: clamp(40px, 8vmin, 72px); color: var(--lago); font-weight: 700; pointer-events: none; }
+.puente-mila { position: absolute; left: 1%; bottom: 34.7%; width: clamp(90px, 15vmin, 150px); transition: left 400ms ease-in-out; z-index: 2; pointer-events: none; }
+.puente-mila.cruzada { left: 84%; }
+.puente-dibujo { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); width: clamp(140px, 30vmin, 260px); animation: aparecer 400ms ease-out; }
+@keyframes aparecer { from { opacity: 0; transform: translateX(-50%) scale(.9); } }
+@media (orientation: portrait) {
+  .puente-ficha.movil { left: 4%; }
+  .puente-ficha:not(.movil) { left: auto; right: 4%; }
+  .puente-mila { bottom: calc(34.7% + clamp(96px, 19vmin, 176px) + 16px); left: 2%; }
+  .puente-mila.cruzada { left: 70%; }
+  .puente-dibujo { top: 10%; }
+}
+
+/* Lee y descubre */
+.lee { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 120px 20px 24px; gap: 4vh; }
+.leible { margin: 0; font-family: 'Andika', sans-serif; color: var(--calafate); text-align: center; line-height: 1.15; }
+.leible-palabra { font-size: clamp(76px, 17vmin, 160px); }
+.leible-frase { font-size: clamp(40px, 7.4vmin, 76px); max-width: 92vw; }
+.leible-libro { font-size: clamp(40px, 7.6vmin, 80px); max-width: 92vw; }
+.leible span { border-radius: 10px; transition: background-color 200ms; }
+.leible .marca { background: #FBE6B0; }
+.lee-opciones { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(16px, 3vw, 36px); opacity: 0; transition: opacity 300ms; }
+.lee-opciones.visible { opacity: 1; }
+.tarjeta-dibujo {
+  width: clamp(150px, 31vmin, 300px); aspect-ratio: 4 / 3; padding: 8px; background: #fff; border: 4px solid var(--calafate); border-radius: 22px;
+  cursor: pointer; box-shadow: 0 6px 0 rgba(59, 46, 90, .2); transition: transform 300ms ease-out, opacity 300ms, border-color 300ms;
+}
+.lee-frase .tarjeta-dibujo { width: clamp(170px, 44vmin, 420px); aspect-ratio: 400 / 260; }
+.tarjeta-dibujo.elegida { transform: scale(1.12); border-color: var(--coiron); }
+.tarjeta-dibujo.se-va { opacity: .15; }
+@media (orientation: portrait) {
+  .lee { padding-top: 140px; }
+  .tarjeta-dibujo { width: min(42vw, 240px); }
+  .lee-frase .tarjeta-dibujo { width: min(86vw, 340px); }
+}
+
+/* Minilibro */
+.libro { position: absolute; inset: 0; background: #F4EFE4; }
+.pagina { position: absolute; inset: 104px 24px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh; background: var(--nieve); border-radius: 28px; border: 4px solid var(--calafate); padding: 16px; }
+.ventana { width: min(58vmin, 520px, 84vw); aspect-ratio: 400 / 260; border-radius: 22px; border: 4px solid var(--calafate); background: var(--cielo); padding: 6px; cursor: pointer; overflow: hidden; transition: box-shadow 300ms; }
+.ventana.lista:not(.destapada) { box-shadow: 0 0 0 8px rgba(242, 193, 78, .7); }
+.ventana.destapada { background: #fff; cursor: default; }
+.ventana .mila { height: 100%; margin: 0 auto; }
+.tapa { display: block; width: 100%; height: 100%; border-radius: 14px; background:
+  linear-gradient(90deg, transparent 0 49.4%, var(--calafate) 49.4% 50.6%, transparent 50.6%),
+  repeating-linear-gradient(90deg, #A9CFE0 0 10px, var(--cielo) 10px 30px); }
+.portada .leible { font-weight: 700; }
+.pregunta { justify-content: center; }
+.pregunta-mila { width: clamp(110px, 20vmin, 180px); }
+
+/* Fiesta del nombre de Mila */
+.fiesta { position: absolute; inset: 0; }
+.fiesta-nombre { position: absolute; z-index: 3; top: 12%; left: 50%; transform: translateX(-50%); font-family: 'Andika', sans-serif; font-size: clamp(90px, 20vmin, 190px); line-height: 1.05;
+  background: var(--nieve); color: var(--calafate); border: 4px solid var(--calafate); border-radius: 32px; padding: 0 .3em .1em; cursor: pointer; transition: box-shadow 300ms; }
+.fiesta-nombre.lista { box-shadow: 0 0 0 8px rgba(242, 193, 78, .7); }
+.fiesta-nombre span { transition: color 300ms; }
+.fiesta-nombre .pintada.c0 { color: var(--notro); } .fiesta-nombre .pintada.c1 { color: var(--lago); }
+.fiesta-nombre .pintada.c2 { color: var(--musgo); } .fiesta-nombre .pintada.c3 { color: #D9A23E; }
+
+/* Inicio: sendero */
+.sendero { position: absolute; z-index: 2; bottom: max(44px, calc(env(safe-area-inset-bottom) + 24px)); left: 50%; transform: translateX(-50%); display: flex; gap: 16px; align-items: center;
+  background: rgba(250, 252, 253, .75); padding: 10px 16px; border-radius: 40px; }
+.sendero span { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--calafate); background: var(--nieve); }
+.sendero .hecha { background: var(--coiron); }
+.sendero .actual { width: 38px; height: 38px; border: 5px solid var(--lago); }
+@media (orientation: portrait) { .sendero { bottom: 180px; } }
+
+/* Dormir */
+.velo-noche { position: absolute; inset: 0; background: rgba(59, 46, 90, .5); pointer-events: none; }
+.mision { position: absolute; z-index: 3; top: 24px; right: 24px; max-width: min(440px, 46vw); background: var(--nieve); border-radius: 20px; padding: 8px 20px 16px; font-size: 18px; line-height: 1.45; border: 3px solid var(--coiron); }
+.mision h2 { font-size: 20px; margin: 10px 0 4px; }
+@media (orientation: portrait) { .mision { top: auto; bottom: 140px; left: 16px; right: 16px; max-width: none; } }
+
+/* Zona de adultos (fase 2) */
+.alerta { background: #FFF1D6; border-left: 6px solid var(--coiron); padding: 8px 12px; border-radius: 8px; }
+.ok { background: #E6F2E4; border-left: 6px solid var(--musgo); padding: 8px 12px; border-radius: 8px; }
+.nota { color: #6b6282; font-size: 16px; }
+.fila.izquierda { justify-content: flex-start; }
+.boton-texto small { color: #6b6282; }
+.boton-texto:disabled { opacity: .4; }
+.resumen-sonidos li { margin: 4px 0; }
+.resumen-sonidos b { font-size: 24px; display: inline-block; min-width: 28px; }
+.estudio .cuenta { font-size: 16px; color: #6b6282; font-weight: 400; }
+.casilla { display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.casilla input { width: 24px; height: 24px; }
+.lista-grabar { list-style: none; padding: 0; margin: 0; }
+.lista-grabar li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--cielo); }
+.lista-grabar .acciones { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+.texto-grabar { display: flex; flex-direction: column; }
+.dice { font-family: 'Andika', sans-serif; font-size: 22px; }
+.dice.grande { font-size: 40px; line-height: 1.1; }
+.guia { font-size: 15px; color: #6b6282; }
+.estado-grabar { font-size: 15px; }
+.grabada .estado-grabar { color: var(--musgo); }
+.falta .estado-grabar { color: var(--notro); }
+.boton-texto.grabando { border-color: var(--notro); background: #FDE3DD; }
+@media (max-width: 520px) { .fiesta-nombre { top: 160px; } }

@@ -65,5 +65,15 @@ Por fases: 1) publicación y estilo; 2) mundo 3 completo; 3) base (diagnóstico,
 
 Antes de cerrar una fase, comprobar: compila, pasan las pruebas y no hay errores en la consola; capturas en tablet y teléfono sin cortes ni superposiciones; funciona sin conexión; una niña que no lee puede usar cada pantalla; no hay datos personales en el repositorio. Si algo no se pudo comprobar, decirlo.
 
+## Mapa del código
+- `src/contenido/mundo3.json`: lecciones del mundo 3 (actividades: pesca, presenta, camino, puente, lee, libro, fiesta), minilibro y misiones. `sonidos.json`: cómo grabar cada sonido. `instrucciones.json`: lo que dice Mila.
+- `src/logica/`: `grafemas` (análisis), `progresion` (mundos), `lecciones`, `catalogo` (qué se graba y `requisitos()` de cada actividad), `trazos` (Camino de la letra), `sesion` (3 lecciones / 15 min / descanso), `camino` (próxima lección y qué parte de la isla se pinta).
+- `src/voz/audio.ts`: reproduce grabaciones (recorte de silencios y volumen) y, solo para palabras/frases/instrucciones, la voz sintética. `grabar.ts`: micrófono.
+- `src/juegos/`: un componente por juego. `src/pantallas/`: Inicio (sendero), Leccion, Dormir, Adultos, EstudioVoz, Muestra.
+- `src/arte/Dibujos.tsx`: ilustraciones de palabras y frases (gris ↔ color). Toda palabra que se lee con imagen necesita su dibujo (lo exige una prueba).
+- `scripts/recorrido.cjs`: recorrido automático completo (graba con micrófono simulado y juega las 5 lecciones). Uso: servir `dist/` en `/isla-mila/` y `node scripts/recorrido.cjs <url> <carpeta> [ancho alto]`.
+
 ## Estado
-- **Fase 1 (hecha, esperando aprobación del arte):** proyecto publicable, instalable y sin conexión; muestra de arte en `#/muestra` (desde la zona de adultos); demo "pintar la isla"; banco de palabras de los mundos 3–14 con la prueba de decodificabilidad.
+- **Fase 1 (hecha):** publicación, instalación, sin conexión, muestra de arte (`#/muestra`), banco de palabras 3–14 con la prueba de decodificabilidad.
+- **Fase 2 (hecha, esperando la prueba con la niña):** mundo 3 completo, con 5 lecciones (m, l, sílabas, frases y el cuento «Mila ama la miel» con la fiesta del nombre de Mila); Pesca de letras, Camino de la letra, El puente, Lee y descubre, minilibro, Estudio de voz, sesión con descanso y Misión con mi adulto. Las lecciones son fijas: la adaptación y el repaso espaciado llegan en la fase 3 (los intentos ya se registran en `progreso.intentos`).
+- Decisiones: Mila se quedó dorada (el papá no pidió cambios). Las sílabas también son grabaciones imprescindibles (la voz sintética no es fiable con sílabas sueltas).

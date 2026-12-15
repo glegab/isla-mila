@@ -1,0 +1,16 @@
+{
+  "_ayuda": "Cómo grabar cada sonido. 'continuo' = se puede alargar. Los breves se dicen cortos y sin agregar una «e».",
+  "a": { "escribe": "aaa", "continuo": true, "como": "Boca bien abierta. Alarga 2 segundos: aaaaa." },
+  "e": { "escribe": "eee", "continuo": true, "como": "Sonrisa a medias. Alarga 2 segundos: eeeee." },
+  "i": { "escribe": "iii", "continuo": true, "como": "Sonrisa grande. Alarga 2 segundos: iiiii." },
+  "o": { "escribe": "ooo", "continuo": true, "como": "Labios redondos. Alarga 2 segundos: ooooo." },
+  "u": { "escribe": "uuu", "continuo": true, "como": "Labios hacia adelante, como un beso. Alarga 2 segundos: uuuuu." },
+  "m": { "escribe": "mmm", "continuo": true, "como": "Labios cerrados, como cuando algo está rico. Alarga 2 segundos: mmmmm. No digas «eme» ni «me»." },
+  "l": { "escribe": "lll", "continuo": true, "como": "Punta de la lengua arriba, detrás de los dientes. Alarga 2 segundos: lllll. No digas «ele» ni «le»." },
+  "s": { "escribe": "sss", "continuo": true, "como": "Como una serpiente. Alarga 2 segundos: sssss. No digas «ese»." },
+  "n": { "escribe": "nnn", "continuo": true, "como": "Lengua arriba, el aire sale por la nariz. Alarga: nnnnn. No digas «ene»." },
+  "f": { "escribe": "fff", "continuo": true, "como": "Dientes de arriba sobre el labio de abajo. Sopla: fffff. No digas «efe»." },
+  "p": { "escribe": "p", "continuo": false, "como": "Muy corto, solo el soplido de los labios: p. No digas «pe»." },
+  "t": { "escribe": "t", "continuo": false, "como": "Muy corto, la lengua toca los dientes: t. No digas «te»." },
+  "d": { "escribe": "d", "continuo": false, "como": "Corto y suave: d. No digas «de»." }
+}

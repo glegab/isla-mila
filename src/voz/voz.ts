@@ -36,14 +36,17 @@ export function decir(texto: string): Promise<void> {
   return new Promise((listo) => {
     if (typeof speechSynthesis === 'undefined') return listo();
     speechSynthesis.cancel();
+    if (!texto) return listo();
     const u = new SpeechSynthesisUtterance(texto);
     const v = mejorVoz();
     if (v) u.voice = v;
     u.lang = v?.lang ?? 'es-CL';
     u.rate = 0.9;
     u.pitch = 1.1;
-    u.onend = () => listo();
-    u.onerror = () => listo();
+    // algunos equipos nunca avisan que terminaron: se sigue igual después de un tiempo prudente
+    const reloj = setTimeout(listo, 1500 + texto.length * 95);
+    u.onend = () => { clearTimeout(reloj); listo(); };
+    u.onerror = () => { clearTimeout(reloj); listo(); };
     speechSynthesis.speak(u);
   });
 }
@@ -51,4 +54,8 @@ export function decir(texto: string): Promise<void> {
 /** Repite lo último que se dijo (botón de la oreja). */
 export function repetir() {
   if (ultimo) void decir(ultimo);
+}
+
+export function detenerVoz() {
+  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
 }

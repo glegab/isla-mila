@@ -33,8 +33,8 @@ function Mata({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
  * Escena de la isla. 'pintadas' indica qué partes ya recuperaron su color.
  * vertical = encuadre angosto para teléfonos en vertical.
  */
-export function Escena({ pintadas, vertical = false, conMila = true, milaFeliz = false, milaSalta = false }: {
-  pintadas: Set<Parte>; vertical?: boolean; conMila?: boolean; milaFeliz?: boolean; milaSalta?: boolean;
+export function Escena({ pintadas, vertical = false, conMila = true, milaFeliz = false, milaSalta = false, milaDormida = false }: {
+  pintadas: Set<Parte>; vertical?: boolean; conMila?: boolean; milaFeliz?: boolean; milaSalta?: boolean; milaDormida?: boolean;
 }) {
   const vb = vertical ? '300 70 470 660' : '0 0 1000 600';
   return (
@@ -98,7 +98,7 @@ export function Escena({ pintadas, vertical = false, conMila = true, milaFeliz =
       {conMila && (
         <g transform="translate(410 262) scale(1.15)">
           <g className={milaSalta ? 'salto' : ''}>
-            <Mila feliz={milaFeliz} ancho={200} alto={220} />
+            <Mila feliz={milaFeliz} dormida={milaDormida} ancho={200} alto={220} />
           </g>
         </g>
       )}
